@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VVC CRM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+display:flex;
+background:#f4f6f9;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:260px;
+height:100vh;
+background:#304b8c;
+color:#fff;
+padding:15px;
+position:fixed;
+left:0;
+top:0;
+overflow-y:auto;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:18px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.logo-box{
+width:30px;
+height:30px;
+background:#4d45e0;
+border-radius:6px;
+}
+
+.nav-btn{
+width:100%;
+padding:10px 12px;
+margin:5px 0;
+border:none;
+background:transparent;
+color:#fff;
+text-align:left;
+border-radius:6px;
+cursor:pointer;
+font-size:14px;
+}
+
+.nav-btn:hover{
+background:#364874;
+}
+
+.section-title{
+margin-top:15px;
+margin-bottom:5px;
+font-size:12px;
+opacity:0.7;
+}
+
+/* MAIN */
+.main{
+margin-left:270px;
+padding:20px;
+width:100%;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.addBtn{
+background:#215cdb;
+color:#fff;
+border:none;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* CARDS */
+.card-container{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-top:10px;
+}
+
+.card{
+background:#fff;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* TABLE */
+.table{
+margin-top:20px;
+background:#fff;
+padding:15px;
+border-radius:10px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid #ddd;
+text-align:left;
+}
+
+/* POPUP */
+.popup{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(12, 12, 12, 0.5);
+justify-content:center;
+align-items:center;
+}
+ 
+.form-box{
+background:#a0cdd4;
+padding:20px;
+border-radius:10px;
+width:320px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:1px solid #ddd;
+border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<div class="logo">
+<div class="logo-box"></div>
+VVC CRM
+</div>
+
+<button class="nav-btn">🏠 Home</button>
+<button class="nav-btn">📊 Reports</button>
+<button class="nav-btn">📈 Analytics</button>
+<button class="nav-btn">📝 My Requests</button>
+
+<div class="section-title">CRM TEAMSPACE</div>
+
+<button class="nav-btn">🔍 Search</button>
+
+<div class="section-title">MODULES</div>
+
+<button class="nav-btn">💼 Sales</button>
+<button class="nav-btn">📅 Activities</button>
+<button class="nav-btn">📦 Inventory</button>
+<button class="nav-btn">🎧 Support</button>
+<button class="nav-btn">🔗 Integrations</button>
+<button class="nav-btn">🛠 Services</button>
+<button class="nav-btn">📁 Projects</button>
+<button class="nav-btn">💬 Voice of Customer</button>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="header">
+<h2>CRM Dashboard</h2>
+<button class="addBtn" onclick="openForm()">+ Add Lead</button>
+</div>
+
+<!-- CARDS -->
+<div class="card-container">
+<div class="card">
+<h3>Total Leads</h3>
+<p id="leadCount">2</p>
+</div>
+<div> </div>
+<div class="card">
+<h3>Deals</h3>
+<p>12</p>
+</div>
+
+<div class="card">
+<h3>Revenue</h3>
+<p>₹2,45,000</p>
+</div>
+</div>
+
+<!-- TABLE -->
+<div class="table">
+<h3>Leads</h3>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+</tr>
+</thead>
+
+<tbody id="leadTable">
+<tr>
+<td>Rahul</td>
+<td>rahul@mail.com</td>
+<td>9876543210</td>
+</tr>
+
+<tr>
+<td>Priya</td>
+<td>vvc@mail.com</td>
+<td>9123456780</td>
+</tr>
+</tbody>
+
+</table>
+</div>
+
+<!-- CHART -->
+<div class="card" style="margin-top:20px;">
+<canvas id="chart"></canvas>
+</div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="form-box">
+<h3>Add Lead</h3>
+
+<input type="text" id="name" placeholder="Name">
+<input type="email" id="email" placeholder="Email">
+<input type="text" id="phone" placeholder="Phone">
+
+<button class="addBtn" onclick="addLead()">Save</button>
+<button onclick="closeForm()" style="margin-top:10px;">Close</button>
+
+</div>
+</div>
+
+<script>
+function openForm(){
+document.getElementById("popup").style.display="flex";
+}
+
+function closeForm(){
+document.getElementById("popup").style.display="none";
+}
+
+function addLead(){
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let phone=document.getElementById("phone").value;
+
+if(name && email && phone){
+let table=document.getElementById("leadTable");
+
+let row=table.insertRow();
+row.innerHTML=`
+<td>${name}</td>
+<td>${email}</td>
+<td>${phone}</td>
+`;
+
+document.getElementById("leadCount").innerText =
+parseInt(document.getElementById("leadCount").innerText)+1;
+
+closeForm();
+}
+}
+
+new Chart(document.getElementById("chart"),{
+type:"bar",
+data:{
+labels:["Mon","Tue","Wed","Thu","Fri"],
+datasets:[{
+label:"Leads",
+data:[5,10,6,8,12],
+backgroundColor:"#3b82f6"
+}]
+}
+});
+</script>
+
+</body>
+</html> 
